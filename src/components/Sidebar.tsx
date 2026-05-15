@@ -23,13 +23,11 @@ interface NavItem {
 
 interface SidebarProps {
   activeItem?: string;
-  onNavigate?: (href: string) => void;
   logoText?: string;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
   activeItem = 'Dashboard',
-  onNavigate,
   logoText = 'APEX',
 }) => {
   const [isExpanded, setIsExpanded] = useState(true);
@@ -44,11 +42,6 @@ const Sidebar: React.FC<SidebarProps> = ({
   { label: 'Calendar', icon: <Calendar size={20} />, href: '/calendar' },
   { label: 'Settings', icon: <Settings size={20} />, href: '/settings' },
 ];
-
-  const handleNavClick = (href: string, label: string) => {
-    onNavigate?.(href);
-    setIsMobileOpen(false);
-  };
 
   // Desktop Sidebar
   const DesktopSidebar = (
@@ -121,7 +114,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Navigation */}
         <nav className="flex-1 px-4 py-8 space-y-2 overflow-y-auto scrollbar-hide">
-          {navItems.map((item, index) => {
+          {navItems.map((item) => {
             const isActive = activeItem === item.label;
 
             return (
